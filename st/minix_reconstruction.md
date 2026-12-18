@@ -14,6 +14,9 @@ The target system is an original Atari 1040ST with 1MB RAM, one DD diskette driv
 - Reference Atari ST hardware, nul-modem cable, diskettes and sd media
 - Modern PC with posix compliant OS (e.g. Linux Mint 22.3)
 
+A copy of the disk images can be found in the zip files in the [img](img/) folder.  
+Reconstruction steps can be skipped by using one of these disk images.
+
 ## Disk images
 
 | Version     | Description                                                   | Disk image     | Status         |
