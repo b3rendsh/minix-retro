@@ -24,8 +24,8 @@ Reconstruction steps can be skipped by using one of these disk images.
 | 1.5.10      | [minix 1.5.10 on harddisk baseline](docs/minix15hd_base.md)   | minix15hd_base | done           |
 | 1.5.10      | [update baseline to reference system](docs/minix15hd_ref.md)  | minix15hd_ref  | done           |
 | 1.5.10      | update minix utilities                                        | minix15hd_upd  | in progress    |
-| 1.6.25.kr   | upgrade K&R compiler and kernel                               | minix16hd_kr   | test           |
-| 1.6.25.kr   | build and test all commands on 1.6.25                         | minix16hd_cmd  | in progress    |
+| 1.6.25.kr   | [upgrade K&R compiler and kernel](docs/minix16hd_kr.md)       | minix16hd_kr   | done           |
+| 1.6.25.kr   | build and test all commands on 1.6.25                         | minix16hd_cmd  | test           |
 | 1.6.25.kr   | upgrade partitions from v1 to v2 fs                           | minix16hd_fs   | not started    |
 | 1.6.25.kr   | minix enhancements for 1.6.25                                 | minix16hd_upd  | not started    |
 
@@ -46,3 +46,8 @@ Reconstruction steps can be skipped by using one of these disk images.
 
 ## Notes
 
+#### Version numbers
+
+Unless mentioned otherwise:  
+Version 15 = 1.5 = 1.5.10  
+Version 16 = 1.6 = 1.6.25
