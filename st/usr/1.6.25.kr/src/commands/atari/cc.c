@@ -125,7 +125,7 @@ struct passinfo passinfo[] = {
 	{ "opt", OPT, "k", "m", "", STDIN|STDOUT },
 	{ "cg", CG, "m", "s", "O=p4", INPUT|OUTPUT },
 	{ "as", AS, "i,s", "o", "T*", INPUT|O_OUTPUT|PREPCOND },
-	{ "ld", LD, "o", "out", "i,s", INPUT|LOADER },	/* changed */
+	{ "ld", LD, "o", "out", "r,s", INPUT|LOADER }, 		/* unchanged */
 	{ "cv", CV, "out", 0, "", INPUT|OUTPUT|NOCLEAN },	/* must come after loader */
 	{ 0}
 };
@@ -147,8 +147,8 @@ struct compile passes[] = {
 		{ "opt", {0}, {0} },
 		{ "cg", {0}, {0} },
 		{ "as", {"-"}, {0} },
-		{ "ld", {CRT}, /* changed */
-			  {LIBC, "*",  END}},
+		{ "ld", {"-c", "-a0:2", "-a1:2", "-a2:2", "-a3:2", CRT}, /* unchanged */
+			  {LIBC, END}},
 		{ "cv", {0}, {0} }
 	},
 	DEFLANG

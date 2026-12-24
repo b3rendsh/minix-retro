@@ -21,7 +21,7 @@
  * Root image is only used when root is /dev/ram.
  */
 #define DRAMIMAGEDEV (DEV_FD0 + 0)
-#define DROOTDEV  (DEV_RAM + 0)
+#define DROOTDEV  (DEV_HD0 + 3)		/* (DEV_RAM + 0) for ramdisk */
 
 /* Default RAM disk size.
  * Not used if root is /dev/ram when size is from root image.

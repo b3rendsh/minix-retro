@@ -3,7 +3,7 @@
 .sect .data
 .sect .bss
 .sect .bss
-.extern ___setjmp
+.extern _setjmp
 .extern _sigprocmask
 .extern __longjerr
 .extern __sigjmp
@@ -17,7 +17,7 @@ SC_NOREGLOCALS=4
 !
 ! ___setjmp(jmp_buf, savemask)
 !
-___setjmp:
+_setjmp:
 	link	a6,#-0
 	move.l (a6),-(sp)	! push frame pointer
 	pea     8(a6)		! stack pointer

@@ -56,6 +56,11 @@ void scsiint()
 void scsidmaint()
 {
 }
+
+int scsi_cmd()
+{
+  return(0);
+}
 #else /* NR_SCSI_DRIVES > 0 */
 
 #define TRACE(x)	/* x */

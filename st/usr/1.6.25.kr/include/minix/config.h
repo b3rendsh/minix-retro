@@ -43,8 +43,8 @@
 #endif
 
 #if (MACHINE == ATARI)
-#define NR_BUFS		1536	/* # blocks in the buffer cache (<=1536) */
-#define NR_BUF_HASH	2048	/* size of buf hash table; MUST BE POWER OF 2*/
+#define NR_BUFS		  30	/* # blocks in the buffer cache (<=1536) */
+#define NR_BUF_HASH	  32	/* size of buf hash table; MUST BE POWER OF 2*/
 #endif
 
 #ifndef NR_BUFS
@@ -86,7 +86,7 @@
 
 #if (MACHINE == ATARI)
 /* The next define says if you have an ATARI ST or TT */
-#define ATARI_TYPE	  TT
+#define ATARI_TYPE	  ST
 #define ST		   1	/* all ST's and Mega ST's */
 #define STE		   2	/* all STe and Mega STe's */
 #define TT		   3
@@ -104,8 +104,8 @@
 #define EICKMANN	   3
 
 /* Define the number of hard disk drives on your system. */
-#define NR_ACSI_DRIVES	   3	/* typically 0 or 1 */
-#define NR_SCSI_DRIVES	   1	/* typically 0 (ST, STe) or 1 (TT) */
+#define NR_ACSI_DRIVES	   1	/* typically 0 or 1 */
+#define NR_SCSI_DRIVES	   0	/* typically 0 (ST, STe) or 1 (TT) */
 
 /* Some systems need to have a little delay after each winchester
  * commands. These systems need FAST_DISK set to 0. Other disks do not

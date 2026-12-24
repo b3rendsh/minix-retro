@@ -1,14 +1,14 @@
 l=`pwd`
-atari=__sigreturn.o brksz.o catch.o receive.o send.o sendrec.o setjmp.o sndrec.o
+atari=__sigreturn.o brksz.o catch.o receive.o send.o sendrec.o setjmp.o sndrec.o em_end.o
 old=exec.o
 AR=/usr/bin/ar
 MAKE=make -i -f Makefile
 
 all:	
 	cp /usr/lib/libc.a.15 libc.a
-	${AR} d ../libc.a ${old}
+	${AR} d libc.a ${old}
 	cd $l/68000;	     ${MAKE};	${AR} r ../libc.a ${atari}	;\
-	cp ncrtso.o ../crtso.o ;
+	cp ncrtso.o ../crtso.o ; cp end.o ../end.o ; cp head.o ../head.o
 	cd $l/ansi;	     ${MAKE} signal.o;	${AR} r ../libc.a signal.o
 	cd $l/curses;	     ${MAKE};	${AR} r ../libcurses.a *.o
 	cd $l/other;	     ${MAKE} all_kr;	${AR} r ../libc.a *.o
