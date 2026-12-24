@@ -1,4 +1,4 @@
-# minix16_kr
+# minix16hd_kr
 Upgrade minix 1.5.10 to 1.6.25
 
 - Uses K&R C compiler
