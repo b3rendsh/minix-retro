@@ -32,8 +32,14 @@ OBJ=blk.$O cmd1.$O cmd2.$O ctype.$O curses.$O cut.$O ex.$O input.$O main.$O misc
    modify.$O move1.$O move2.$O move3.$O move4.$O move5.$O opts.$O recycle.$O \
    redraw.$O regexp.$O regsub.$O system.$O tio.$O tmp.$O unix.$O vars.$O vcmd.$O vi.$O
 
-all:	$(PROGS)
+all:	 $(PROGS)
 	@echo all done.
+install: $(PROGS)
+	cp $(PROGS) /usr/bin
+clean:	
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f $(PROGS)
 
 elvis:	$(OBJ)
 	@rm -rf elvis
@@ -43,21 +49,23 @@ elvis:	$(OBJ)
 
 ctags:	ctags.c
 	$(CC) $(CFLAGS) $(SORT) -o ctags ctags.c
+	@chmem =35000 ctags
 
 ref:	ref.c
 	$(CC) $(CFLAGS) -o ref ref.c
+	@chmem =35000 ref
 
 elvrec:	elvrec.c
 	$(CC) $(CFLAGS) -o elvrec elvrec.c
+	@chmem =35000 elvrec
 
 fmt:	fmt.c
 	$(CC) $(CFLAGS) -o fmt fmt.c
+	@chmem =35000 fmt
 
 elvprsv:	elvprsv.c
 	$(CC) $(CFLAGS) -o elvprsv elvprsv.c ctype.$O
+	@chmem =35000 elvprsv
 
 # Dependencies
 $(OBJ):	vi.h curses.h config.h regexp.h ctype.h
-
-clean:	
-	@rm -f *.o *.s ctags ref elvrec fmt elvprsv elvis

@@ -5,6 +5,14 @@ O=o
 
 OBJ	= sh1.$O sh2.$O sh3.$O sh4.$O sh5.$O sh6.$O
 
+all:	 sh
+install: sh
+	cp sh /usr/bin
+clean:
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f sh
+
 sh:	$(OBJ)
 	@rm -rf sh
 	@echo Start linking sh
@@ -13,5 +21,3 @@ sh:	$(OBJ)
 
 $(OBJ):	sh.h
 
-clean:
-	@rm -f sh *.o *.s *.bak core

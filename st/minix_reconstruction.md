@@ -51,3 +51,11 @@ Reconstruction steps can be skipped by using one of these disk images.
 Unless mentioned otherwise:  
 Version 15 = 1.5 = 1.5.10  
 Version 16 = 1.6 = 1.6.25
+
+#### Make commands in 1.6.25
+
+- the commands make recipes are normalized and a Makefile is added at the top level
+- commands that won't compile (yet) with the K&R compiler are excluded from all
+- the fixbin script is refactored
+
+After you make and install the compiler utilities once, it is now possible to build all with one instruction.

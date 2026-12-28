@@ -21,6 +21,14 @@ O=o
 # Dependencies Section:
 #
 
+all:	 kermit
+install: kermit
+	cp kermit /usr/bin
+clean:
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f kermit
+
 kermit: ckcmai.$O ckucmd.$O ckuusr.$O ckuus2.$O ckuus3.$O ckcpro.$O ckcfns.$O \
 		 ckcfn2.$O ckucon.$O ckutio.$O ckufio.$O ckudia.$O ckuscr.$O
 	@rm -rf kermit
@@ -57,8 +65,3 @@ wart: ckwart.$O
 ckwart.$O: ckwart.c
 ckudia.$O: ckudia.c ckcker.h ckcdeb.h ckucmd.h
 ckuscr.$O: ckuscr.c ckcker.h ckcdeb.h
-
-#Clean up intermediate and object files
-clean:
-	@rm -f *.o *.s *.bak core kermit
-

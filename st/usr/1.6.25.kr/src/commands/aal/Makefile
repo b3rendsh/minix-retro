@@ -7,7 +7,7 @@ LDFLAGS=
 .SUFFIXES: .c .o
 O=o
 .c.$O:
-	$(CC) -c $(CFLAGS) $< ;
+	$(CC) -c $(CFLAGS) $<
 
 OFILES=	archiver.$O \
 	print.$O \
@@ -26,8 +26,17 @@ OFILES=	archiver.$O \
 	write.$O \
 	long2str.$O
 
-aal: $(OFILES)
-	$(CC) $(LDFLAGS) -o aal $(OFILES) ;
+all:	 aal
+install: aal
+	cp aal /usr/bin
+clean:
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f aal
+
+aal:	 $(OFILES)
+	$(CC) $(LDFLAGS) -o aal $(OFILES)
+	chmem =50000 aal
 
 archiver.$O:
 print.$O:
@@ -45,6 +54,3 @@ rd_bytes.$O:
 system.$O:
 write.$O:
 long2str.$O:
-
-clean:	
-	@rm -f *.s *.o core *.bak aal

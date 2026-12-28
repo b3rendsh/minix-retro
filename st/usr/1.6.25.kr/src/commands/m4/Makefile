@@ -12,12 +12,16 @@ O=o
 OBJ =  main.$O eval.$O serv.$O look.$O misc.$O expr.$O
 INCL =  mdef.h extr.h patchlevel.h
 
+all:	 m4
+install: m4
+	cp m4 /usr/bin
+clean:	
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f m4
+
 m4: $(OBJ) $(INCL)
 	@rm -rf m4
 	@echo Start linking m4
 	@cc -o m4 $(OBJ) >/dev/null
-	@chmem =8192 m4
-
-
-clean:	
-	@rm -f *.o *.s m4 core *bak
+	@chmem =10240 m4

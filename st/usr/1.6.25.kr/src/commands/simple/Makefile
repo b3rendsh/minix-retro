@@ -32,25 +32,25 @@ OBJ2=at atrun btoa calendar ci co compress cron cut diff diskusage ed fsck2 \
 
 OBJ3=life gomoku
 
-all:	$(OBJ1) $(OBJ2)
+all:	 $(OBJ1) $(OBJ2)
+install: $(OBJ1) $(OBJ2)
+	cp $(OBJ1) $(OBJ2) /usr/bin
+clean:
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f $(OBJ1) $(OBJ2) $(OBJ3)
 
 $(OBJ1):
 	@echo ----------------------------- $@ -------------------------------
-	@$(CC) $(CFLAGS) $(PRINTK) -o bin/$@ $@.c
-	@chmem =10240 bin/$@ >/dev/null 2>&1
+	@$(CC) $(CFLAGS) $(PRINTK) -o $@ $@.c
+	@chmem =10240 $@ >/dev/null 2>&1
 
 $(OBJ2):
 	@echo ----------------------------- $@ -------------------------------
-	@$(CC) $(CFLAGS) -o bin/$@ $@.c
-	@chmem =10240 bin/$@ >/dev/null 2>&1
+	@$(CC) $(CFLAGS) -o $@ $@.c
+	@chmem =10240 $@ >/dev/null 2>&1
 
-$(OBJ3):
+$(OBJ3): 
 	@echo ----------------------------- $@ -------------------------------
-	@$(CC) $(CFLAGS) -o bin/$@ $@.c -lcurses
-	@chmem =30000 bin/$@ >/dev/null 2>&1
-
-
-clean:	
-	@rm -f *.o *.s *.bak
-
-
+	@$(CC) $(CFLAGS) -o $@ $@.c -lcurses
+	@chmem =30000 $@ >/dev/null 2>&1
