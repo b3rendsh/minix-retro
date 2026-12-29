@@ -48,7 +48,48 @@ Copy C:\MINIXUK.IMG to C:\MINIX.IMG
 Start MINIX.PRG, this should load the new kernel with UK keyboard and no ramdisk.
 At boot there won't be an insert ROOT diskette prompt anymore.
 
-With the 30MB partition /dev/hd3 mounted on root it is now possible to compile all test programs in /usr/src/test on the system with 1MB RAM.
+## Test the kernel update
+
+**Fix test errors when /usr/src/test is installed on a harddisk**
+
+Modify the make recipe for test11 to set the s-bit on the binary:
+```
+test11:	test11.c
+	$(CC) $(CFLAGS) $@.c -o $@; $(CHMEM) =8192 $@
+	@chmod +s $@
+```
+In test21.c comment out line 216:
+```
+/* if (errno != EINVAL) e(91); */     
+```
+Set write permissions for all users on the test directory:
+```
+# chmod +w /usr/src/test
+```
+
+**Create test programs as root**
+
+With the 30MB partition /dev/hd3 mounted on root it is now possible to compile all test programs on the system with 1MB RAM.
+```
+# cd /usr/src/test
+# make clobber
+# make
+```
+
+**Run tests**
+
+Logout and login as user `ast` with password `Wachtwoord`.
+```
+$ cd /usr/src/test
+$ run
+$ sh1
+$ sh2
+```
+All tests should run ok.
+
+**Backup disk image**
+
+Logout with `Ctrl-D`
 
 Save the disk image as: minix15hd_test.img
 

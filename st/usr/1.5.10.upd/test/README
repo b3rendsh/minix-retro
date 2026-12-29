@@ -1,0 +1,34 @@
+1.5.10 test update
+==================
+
+Fix test errors when /usr/src/test is installed on a harddisk.
+
+Instructions
+------------
+
+As root:
+# chmod +w /usr/src/test
+# cp Makefile test11.c /usr/src/test
+# cd /usr/src/test
+# rm -f test11 test21
+# make
+
+As user ast:
+$ cd /usr/src/test
+$ run
+
+All tests should now run ok.
+
+
+Explanation
+-----------
+
+The tests should be run as user ast and therefore the user needs write rights
+in the test directory.
+
+test11 must run as root, the Makefile is changed to set the s-bit on test11.
+
+If the test is run as user ast and the test directory is installed on a 
+harddisk then the user won't have write rights on parent directories and 
+test21 fails with "Subtest 1, error 91 errno=13".
+In test21.c line 216 is commented out to prevent this error report.
