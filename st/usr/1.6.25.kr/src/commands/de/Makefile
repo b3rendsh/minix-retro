@@ -6,13 +6,18 @@ O=o
 
 OBJS	= de.$O de_stdin.$O de_stdout.$O de_diskio.$O de_recover.$O
 
+all:	 de
+install: de
+	cp de /usr/bin
+clean:
+	@rm -f *.o *.s *.bak core
+clobber:
+	@rm -f de
+
 de:	$(OBJS)
 	@rm -rf de
 	@echo Start linking de
 	@$(CC) $(OBJS) -o de >/dev/null
-	@chmem =8192 de
+	@chmem =30000 de
 
 $(OBJS): de.h
-
-clean:
-	@rm -f *.bak *.o *.s de

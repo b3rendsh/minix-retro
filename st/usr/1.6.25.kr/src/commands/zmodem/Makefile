@@ -16,10 +16,10 @@ clobber:
 rz: rz.c rbsb.c zm.c zmodem.h
 	@rm -rf rz
 	@cc $(CFLAGS) -o rz rz.c
-	@chmem =10240 rz
+	@chmem =20000 rz
 
 sz: sz.c rbsb.c zm.c zmodem.h
 	@rm -rf sz
 	@cc $(CFLAGS) -o sz sz.c
-	@chmem =10240 sz
+	@chmem =20000 sz
 
